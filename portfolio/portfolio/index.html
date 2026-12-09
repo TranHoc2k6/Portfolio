@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[YOUR NAME] | Computer Science Student & Aspiring Developer</title>
+<meta name="description" content="Portfolio of [YOUR NAME], a Computer Science student building for the web.">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div class="cursor" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#home" aria-label="Home">&lt;/&gt; [YOUR NAME]</a>
+  <nav id="menu" class="menu" aria-label="Main">
+    <a href="#about">About</a><a href="#goals">Goals</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </nav>
+  <button class="icon-btn" id="themeToggle" aria-label="Toggle light and dark theme"><span aria-hidden="true">◐</span></button>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</header>
+
+<main id="main">
+<section class="hero" id="home">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="tag reveal">Computer Science Student / Aspiring Developer</p>
+      <h1 class="hero-title" data-split>[YOUR NAME]</h1>
+      <p class="lead reveal">[Short introduction: one or two sentences about what you build and what you are learning right now.]</p>
+      <div class="actions reveal">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn ghost" href="assets/cv-placeholder.pdf" download>Download CV</a>
+      </div>
+    </div>
+    <figure class="avatar reveal"><img src="assets/images/profile.svg" alt="Profile photo placeholder" width="400" height="300"></figure>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <figure class="photo reveal"><img src="assets/images/profile.svg" alt="Portrait placeholder" loading="lazy" width="400" height="300"></figure>
+    <div class="reveal">
+      <h2>About me</h2>
+      <p>[Personal introduction: who you are, what drew you to computer science, what you enjoy making.]</p>
+      <dl class="facts glass">
+        <div><dt>University</dt><dd>[University name]</dd></div>
+        <div><dt>Major</dt><dd>Computer Science, year 3</dd></div>
+        <div><dt>Interests</dt><dd>[Career interests, e.g. web, AI, systems]</dd></div>
+      </dl>
+      <ul class="chips"><li>[Strength 1]</li><li>[Strength 2]</li><li>[Strength 3]</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="goals">
+  <div class="wrap">
+    <h2 class="reveal">Career goals</h2>
+    <ol class="timeline">
+      <li class="reveal"><h3>Short term</h3><p>[Goal for the next 6 to 12 months, e.g. complete an internship.]</p></li>
+      <li class="reveal"><h3>Mid term</h3><p>[Goal for 1 to 3 years after graduating.]</p></li>
+      <li class="reveal"><h3>Long term</h3><p>[Where you want your career to be in 5 to 10 years.]</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="wrap">
+    <h2 class="reveal">Skills</h2>
+    <div class="grid skills">
+      <article class="card glass reveal"><h3>Languages</h3><ul class="chips"><li>[Language]</li><li>[Language]</li><li>[Language]</li></ul></article>
+      <article class="card glass reveal"><h3>Frontend</h3><ul class="chips"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul></article>
+      <article class="card glass reveal"><h3>Databases</h3><ul class="chips"><li>[Database]</li><li>[Database]</li></ul></article>
+      <article class="card glass reveal"><h3>Tools</h3><ul class="chips"><li>Git</li><li>[Editor / IDE]</li><li>[Tool]</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <h2 class="reveal">Projects</h2>
+    <div class="filters reveal" role="group" aria-label="Filter projects">
+      <button class="filter active" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter" data-filter="web" aria-pressed="false">Web</button>
+      <button class="filter" data-filter="app" aria-pressed="false">App</button>
+      <button class="filter" data-filter="data" aria-pressed="false">Data</button>
+    </div>
+    <div class="grid projects" id="projectGrid">
+      <article class="project glass reveal" data-cat="web" data-title="[Project One]" data-tech="HTML, CSS, JavaScript" data-long="[Full description: the problem, your role, what you built and what you learned.]" data-live="#" data-repo="#">
+        <img src="assets/images/project-1.svg" alt="[Project One] screenshot placeholder" loading="lazy" width="800" height="600">
+        <div class="p-body"><h3>[Project One]</h3><p>[One-line description of the project.]</p>
+        <ul class="chips"><li>HTML</li><li>CSS</li><li>JS</li></ul>
+        <button class="btn ghost sm open-modal">Details</button></div>
+      </article>
+      <article class="project glass reveal" data-cat="app" data-title="[Project Two]" data-tech="[Language], [Framework]" data-long="[Full description: the problem, your role, what you built and what you learned.]" data-live="#" data-repo="#">
+        <img src="assets/images/project-2.svg" alt="[Project Two] screenshot placeholder" loading="lazy" width="800" height="600">
+        <div class="p-body"><h3>[Project Two]</h3><p>[One-line description of the project.]</p>
+        <ul class="chips"><li>[Tech]</li><li>[Tech]</li></ul>
+        <button class="btn ghost sm open-modal">Details</button></div>
+      </article>
+      <article class="project glass reveal" data-cat="data" data-title="[Project Three]" data-tech="[Language], [Library]" data-long="[Full description: the problem, your role, what you built and what you learned.]" data-live="#" data-repo="#">
+        <img src="assets/images/project-3.svg" alt="[Project Three] screenshot placeholder" loading="lazy" width="800" height="600">
+        <div class="p-body"><h3>[Project Three]</h3><p>[One-line description of the project.]</p>
+        <ul class="chips"><li>[Tech]</li><li>[Tech]</li></ul>
+        <button class="btn ghost sm open-modal">Details</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="education">
+  <div class="wrap two-col">
+    <div>
+      <h2 class="reveal">Education</h2>
+      <ol class="timeline">
+        <li class="reveal"><h3>[University name]</h3><p>BSc Computer Science, [start year] to [end year]. Currently year 3.</p></li>
+        <li class="reveal"><h3>[High school / previous study]</h3><p>[Years and details.]</p></li>
+      </ol>
+    </div>
+    <div>
+      <h2 class="reveal">Experience & activities</h2>
+      <ol class="timeline">
+        <li class="reveal"><h3>[Role or activity]</h3><p>[Organisation, dates, what you did.]</p></li>
+        <li class="reveal"><h3>[Achievement or award]</h3><p>[Details, or remove this item.]</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap two-col">
+    <div class="reveal">
+      <h2>Let's talk</h2>
+      <p>[One line inviting recruiters and collaborators to get in touch.]</p>
+      <ul class="links">
+        <li><a href="mailto:your.email@example.com">your.email@example.com</a></li>
+        <li><a href="https://github.com/your-username" target="_blank" rel="noopener">github.com/your-username</a></li>
+        <li><a href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener">linkedin.com/in/your-username</a></li>
+      </ul>
+    </div>
+    <form class="glass form reveal" id="contactForm" novalidate>
+      <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name"><small class="err" aria-live="polite"></small></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"><small class="err" aria-live="polite"></small></div>
+      <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="5"></textarea><small class="err" aria-live="polite"></small></div>
+      <button class="btn primary" type="submit">Send message</button>
+      <p class="status" id="formStatus" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer"><div class="wrap"><span>© <span id="year"></span> [YOUR NAME]</span><span>Built with HTML, CSS and JavaScript</span></div></footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<dialog class="modal" id="modal" aria-labelledby="mTitle">
+  <button class="icon-btn close" id="mClose" aria-label="Close dialog">✕</button>
+  <img id="mImg" alt="" width="800" height="600">
+  <div class="m-body"><h3 id="mTitle"></h3><p id="mText"></p><p class="tech" id="mTech"></p>
+    <div class="actions"><a class="btn primary sm" id="mLive" target="_blank" rel="noopener">Live demo</a><a class="btn ghost sm" id="mRepo" target="_blank" rel="noopener">Source code</a></div></div>
+</dialog>
+<script src="js/main.js"></script>
+</body>
+</html>
