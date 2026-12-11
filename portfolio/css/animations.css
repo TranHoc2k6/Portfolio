@@ -1,0 +1,28 @@
+/* ===== Environment ===== */
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;mask-image:radial-gradient(ellipse at 50% 30%,#000,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000,transparent 75%);animation:gridmove 12s linear infinite}
+@keyframes gridmove{to{background-position:0 56px,56px 0}}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--mx,70%) var(--my,30%),rgba(98,217,232,.13),transparent 70%)}
+/* ===== Boot loader ===== */
+.boot{position:fixed;inset:0;z-index:400;display:grid;place-items:center;background:var(--bg);transition:opacity .6s,visibility .6s}.boot.done{opacity:0;visibility:hidden}
+.boot-box{width:min(380px,86vw);display:grid;gap:.9rem;color:var(--green)}.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--cyan));box-shadow:0 0 12px var(--green)}
+.boot .link-btn{justify-self:end}
+/* ===== Terminal ===== */
+@keyframes blink{50%{opacity:0}}@keyframes pulse{50%{opacity:.35}}
+/* ===== 3D holographic core (CSS only) ===== */
+.core{position:relative;height:340px;display:grid;place-items:center;perspective:900px;translate:calc(var(--px)*14px) calc(var(--py)*10px)}
+.sphere{position:relative;width:260px;height:260px;transform-style:preserve-3d;animation:spin 20s linear infinite;filter:drop-shadow(0 0 10px rgba(98,217,232,.5))}
+.sphere i,.sphere b{position:absolute;border:1px solid var(--cyan);border-radius:50%;opacity:.7}.sphere i{inset:0;transform:rotateY(var(--r))}
+.sphere b{top:50%;left:50%;width:var(--w);height:var(--w);margin:calc(var(--w)/-2) 0 0 calc(var(--w)/-2);transform:translateY(var(--y)) rotateX(90deg);border-color:var(--green)}
+@keyframes spin{to{transform:rotateY(360deg) rotateX(12deg)}}
+.nucleus{position:absolute;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,var(--green),transparent 70%);animation:pulse 3s ease-in-out infinite}
+.chip{position:absolute;padding:.35rem .8rem;border:1px solid var(--line);border-radius:8px;background:var(--glass);backdrop-filter:blur(10px);font-size:.75rem;color:var(--gold);animation:bob 5s ease-in-out infinite alternate}
+.c1{top:6%;right:2%}.c2{bottom:8%;left:2%;animation-delay:-2.5s;color:var(--cyan)}@keyframes bob{to{transform:translateY(-12px)}}
+/* ===== Reveal, cursor ===== */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in{opacity:1;transform:none}
+.cursor{display:none}
+@media (hover:hover) and (pointer:fine){.has-cursor,.has-cursor *{cursor:none!important}
+  .cursor{display:block;position:fixed;top:0;left:0;width:30px;height:30px;margin:-15px 0 0 -15px;border:1.5px solid var(--green);border-radius:50%;pointer-events:none;z-index:600;box-shadow:0 0 12px rgba(118,247,174,.5);transition:width .25s,height .25s,margin .25s,background .25s}
+  .cursor.big{width:56px;height:56px;margin:-28px 0 0 -28px;background:rgba(118,247,174,.1)}}
+.magnetic{transition:transform .25s var(--ease),box-shadow .3s,background .3s,border-color .3s}
+.modal[open]{animation:pop .35s var(--ease)}@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}}
