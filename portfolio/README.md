@@ -1,19 +1,27 @@
-# Terminal Hacker: Digital Identity (portfolio)
+# Newton Quest
 
-Plain HTML, CSS and JavaScript. No build step, no dependencies. Fonts load from Google Fonts (system fonts are used as fallback).
+## Chạy trên Windows
+Chuột phải file ZIP → Extract All → mở thư mục → bấm đúp `index.html` (Chrome/Edge). Không cần cài gì. Mất mạng chỉ đổi sang font dự phòng.
+Intro chạy một lần mỗi phiên; xem lại bằng nút "Replay Intro" ở cuối trang (code: js/intro.js, css/intro.css).
 
-## Run
-Open `index.html` in a browser, or serve the folder (for example `python3 -m http.server`).
+## Chỉnh sửa (js/data.js)
+- Thông tin: thay các chỗ trong `[...]`.
+- Ảnh: chép vào `assets/images/`, sửa `avatar`.
+- CV: chép vào `assets/`, sửa `cv`.
+- Dự án: thêm/xóa một dòng `{name, tags, desc, tech, features, role, github, demo}` trong `projects`. Link phải bắt đầu bằng http.
 
-## Customise (search for `[` brackets)
-- `index.html`: name, university, bio, goals, skills, projects, education, contact details.
-- Projects: edit the `data-*` attributes on each `.project` (title, status, tech, description). Add `data-repo` and `data-live` URLs; empty ones are hidden in the modal.
-- Images: replace the SVG placeholders in `assets/images/` (use your real photo for the profile) and `assets/cv-placeholder.pdf` with your CV.
-- Terminal text: `js/terminal.js` (boot lines and commands).
-- Colours and fonts: CSS variables at the top of `css/style.css`.
+## Đối chiếu rubric
+| Tiêu chí | Vị trí |
+|---|---|
+| Header, menu | index.html header, nav |
+| Giới thiệu, mục tiêu, kỹ năng, học vấn | #about, #goal, #skills, #education |
+| Dự án, thành tích | #projects, #achievements |
+| HTML semantic, form, alt | index.html |
+| Layout, thẩm mỹ, responsive, CSS3 | css/style.css |
+| JavaScript, tương tác | js/ui.js, js/game.js |
+| Kiểm tra form | js/ui.js (gửi qua mailto) |
+| Clean code, tổ chức | css/, js/, assets/ |
+| Sáng tạo | bản đồ, quest, huy hiệu, phòng bí mật, arcade |
 
-## Contact form
-No backend is connected. Valid submissions open the visitor's email app (`mailto:`) using the address in the form's `data-to` attribute. To receive messages directly, connect a service such as Formspree.
-
-## Files
-`css/style.css` layout and components, `css/animations.css` effects, `css/responsive.css` breakpoints and reduced motion. `js/main.js` helpers, loader, particles; `js/interactions.js` theme, nav, scroll, cursor, tilt, form; `js/projects.js` filter and modal; `js/terminal.js` hero console.
+## Giới hạn của bản này
+Sprite và công trình vẽ bằng code (js/art.js). Chưa có NPC, camera zoom, chuyển cảnh riêng giữa các khu, CRT bật/tắt và nhạc nền. Ảnh dự án là hình minh họa.
