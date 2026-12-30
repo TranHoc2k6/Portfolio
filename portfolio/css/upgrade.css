@@ -1,0 +1,148 @@
+/* Gate: the WebGL painting replaces the still image when available */
+.gated #painting.ready { position: fixed; height: 100dvh; }
+.gated .hero::after { display: none; }
+:root.gated:has(#painting.ready) #wall-image { opacity: 0; }
+#gate > svg { translate: calc(var(--mx, 0) * -10px) calc(var(--my, 0) * -6px); }
+#gate-title h2, .hero h1 { font-family: "Playfair Display", serif; letter-spacing: .01em; }
+#options button, #say { animation: paint .7s both; }
+@keyframes paint { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(-20px); } }
+
+/* Buttons */
+.btn { position: relative; isolation: isolate; overflow: hidden; min-height: 48px; font-family: "Playfair Display", serif; }
+.btn::before { content: ""; position: absolute; inset: 12% -20%; z-index: -1; rotate: -4deg; border-radius: 50% 20% 45% 15%;
+  background: repeating-linear-gradient(178deg, #fff6b8cc 0 3px, #ffd45c55 3px 7px); translate: -110% 0; transition: translate .55s; }
+.btn:hover::before, .btn:focus-visible::before { translate: 0 0; }
+.btn:active { transform: translateY(1px) scale(.97); }
+.explore, .begin { background: linear-gradient(115deg, #b97a12, #ffe58a 40%, #e5a72d 65%, #fff0a8); background-size: 220%; transition: background-position .6s, transform .25s, box-shadow .25s; box-shadow: inset 0 -4px 8px #7a4a0066, 0 6px 18px #0006; }
+.explore:hover, .begin:hover { background-position: 100%; }
+.explore::after { content: " ➝"; display: inline-block; transition: translate .3s; }
+.explore:hover::after { translate: 6px 0; }
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.cv, .unlock { border: 3px solid transparent; color: #ffe9a0;
+  background: linear-gradient(#101b35, #1d3557) padding-box, conic-gradient(from var(--a), #8a5a10, #f4c95d, #8a5a10, #fff0a8, #8a5a10) border-box; }
+.cv:hover, .unlock:hover { animation: ring 1.6s linear infinite; }
+.cv::after { content: " ⤓"; }
+@keyframes ring { to { --a: 360deg; } }
+.begin::after { content: " 🗝"; }
+.unlock { border-radius: 60px 60px 8px 8px; box-shadow: 0 0 28px #ffd45c99; font-size: 1.2rem; }
+.skip { background: #101b3599; border: 0; border-radius: 4px; text-decoration: underline transparent; text-underline-offset: 5px; opacity: .85; }
+.skip:hover { opacity: 1; text-decoration-color: currentColor; box-shadow: none; }
+.skip::before { display: none; }
+#skip.btn { position: absolute; }
+
+/* Portrait frame */
+.hero .portrait { border: 12px ridge #d9a333; padding: 8px; clip-path: none; border-radius: 4px 14px 6px 12px; box-shadow: 14px 20px 0 #0004, 0 0 45px #f4c95d55;
+  transform: perspective(800px) rotateY(calc(var(--mx, 0) * 14deg)) rotateX(calc(var(--my, 0) * -10deg)); }
+.hero .portrait:hover { filter: saturate(1.25) brightness(1.1); }
+
+/* Gallery details */
+#links a { border: 0; background: linear-gradient(100deg, #f4c95d, #e5a72d) 0 100% / 0 4px no-repeat; transition: background-size .35s; }
+#links a:hover, #links a.active { background-size: 100% 4px; }
+section h2 { width: fit-content; padding-bottom: .3rem; background: linear-gradient(95deg, #e5a72d, #4fa7b5) 0 100% / 0 6px no-repeat; transition: background-size 1.1s .3s; }
+section.seen h2 { background-size: 100% 6px; }
+.work:hover { filter: brightness(1.08); box-shadow: 0 0 30px #f4c95d88; }
+.spot:hover { box-shadow: 0 0 22px #fff0a8; }
+dialog[open] { animation: paint .6s both; }
+#progress { position: fixed; top: 0; left: 0; height: 5px; width: 100%; z-index: 30; scale: 0 1; transform-origin: left; background: linear-gradient(90deg, #4fa7b5, #f4c95d); border-radius: 0 60% 40% 0; }
+
+/* Sky extras and cursor */
+.shoot { position: fixed; top: 12vh; left: 70vw; width: 140px; height: 2px; z-index: 41; pointer-events: none; opacity: 0; rotate: -25deg; background: linear-gradient(90deg, #fff3b0, transparent); animation: shoot 9s 3s infinite; }
+@keyframes shoot { 0% { opacity: 1; translate: 0 0; } 10%, 100% { opacity: 0; translate: -340px 160px; } }
+html:not(.gated) .shoot { position: absolute; z-index: 1; }
+.dab { position: fixed; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: #ffd45c; box-shadow: 0 0 10px #ffd45c; pointer-events: none; z-index: 60; animation: dab-out .7s forwards; }
+.dab.splash { width: 26px; height: 20px; margin: -10px -13px; }
+@keyframes dab-out { to { opacity: 0; scale: .2; translate: var(--dx, 0) var(--dy, 12px); } }
+
+/* Paint wipe between gate and hero */
+#wipe { position: fixed; inset: -2vh -5vw; z-index: 45; pointer-events: none; display: grid; visibility: hidden; }
+#wipe i { background: repeating-linear-gradient(177deg, #234f85 0 9px, #1d3557 9px 17px, #4fa7b5 17px 21px, #f4c95d 21px 23px); border-radius: 40% 8% 30% 12%; margin-block: -1vh; }
+#wipe i:nth-child(even) { filter: hue-rotate(-12deg) brightness(.85); }
+#wipe.run { visibility: visible; }
+#wipe.run i { animation: wipe 2s both; }
+#wipe.run i:nth-child(2n) { animation-delay: .12s; }
+#wipe.run i:nth-child(3n) { animation-delay: .24s; }
+@keyframes wipe { 0% { translate: -110% 0; } 35%, 60% { translate: 0 0; } 100% { translate: 115% 0; } }
+@media (prefers-reduced-motion: reduce) { .shoot, .dab, #wipe { display: none; } #gate > svg, .hero .portrait { translate: none; transform: none; } }
+
+/* 2.0: reference-led gate */
+/* gate and painter: translate = position in the painting, scale = size */
+.shift { transform: translate(75px, 329px) scale(.57); }
+.artist-place { transform: translate(514px, 427px) scale(.3); }
+#glow { opacity: .6; }
+.lamp { fill: #ffd45c; animation: lamp 4s ease-in-out infinite alternate; }
+@keyframes lamp { to { opacity: .55; } }
+.bloom { transform-box: fill-box; transform-origin: center; animation: nod 6s ease-in-out infinite alternate; }
+@keyframes nod { to { rotate: 8deg; } }
+#gate::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#081330e6, transparent 30%); }
+#gate-title { z-index: 1; left: 0; right: 0; max-width: none; text-align: center; top: 2vh; }
+#gate-title h2 { font: 700 clamp(2.2rem, 6vw, 5.2rem)/1.1 "Cormorant Garamond", serif; font-variant: small-caps; color: transparent; background: linear-gradient(#fff3b0, #e5a72d 55%, #ffe27a); background-clip: text; -webkit-background-clip: text; text-shadow: none; filter: drop-shadow(0 4px 2px #000a); }
+#gate-title p { font-size: clamp(1.2rem, 2.2vw, 2rem); }
+#ember { position: absolute; left: 50%; top: 45%; width: 60px; height: 60px; margin: -30px; border-radius: 50%; background: radial-gradient(#fff6c0, #ffc93c66 40%, transparent 70%); opacity: 0; pointer-events: none; z-index: 1; }
+.parchment { z-index: 2; right: 10vw; bottom: 4vh; width: min(520px, 92vw); max-height: 70dvh; padding: 2.6rem 4rem 1rem; text-align: center; border: 0; border-radius: 0; background: radial-gradient(#fff3d4 55%, #d9b373); box-shadow: inset 0 0 30px #7a4a14;
+  clip-path: polygon(0 3%, 12% 0, 27% 2%, 46% 0, 68% 2.5%, 85% 0, 100% 3%, 98% 24%, 100% 47%, 98.5% 72%, 100% 97%, 82% 100%, 63% 98%, 40% 100%, 19% 98%, 1% 100%, 2% 75%, 0 52%, 1.5% 27%); }
+.parchment::before, .parchment::after { content: ""; width: 62px; height: 62px; background: url("../assets/images/sunflower.svg") center / contain; transform: none; top: 0; left: 0; }
+.parchment::after { left: auto; right: 0; top: auto; bottom: 0; }
+#question { font: 700 1.9rem "Cormorant Garamond", serif; }
+#options button { color: #fff3d4; border: 3px solid #d9a333; border-radius: 6px 18px; background: repeating-linear-gradient(176deg, #1d3557 0 5px, #234f85 5px 9px); }
+#skip.btn { position: static; background: none; color: #4a2f0a; min-height: 44px; opacity: 1; box-shadow: none; }
+/* navbar */
+.nav { background: linear-gradient(#081330e6, #08133000); backdrop-filter: none; font: 700 1.1rem "Cormorant Garamond", serif; }
+.brand { font: 600 1.6rem/.8 Caveat, cursive; margin-right: auto; color: #fff3d4; }
+.brand small { display: block; font: 600 .7rem "DM Sans", sans-serif; }
+.nav.solid { background: #081330d9; }
+#logo img { transition: rotate .6s; } #logo:hover img { rotate: 60deg; }
+/* hero camera */
+.hero #painting { transform-origin: 70% 30%; }
+/* painting-to-painting */
+main section:not(.hero) { position: relative; overflow: hidden; }
+main section:not(.hero)::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 18px; pointer-events: none; transform-origin: left; scale: 0 1; transition: scale 1.2s, opacity 1.6s; background: var(--band); }
+main section.seen::before { scale: 1 1; }
+#about { --band: repeating-linear-gradient(177deg, #f4c95d 0 5px, #e5a72d 5px 9px); }
+#goals { --band: linear-gradient(90deg, #101b35, #a8670f, #f4c95d); }
+#skills { --band: radial-gradient(circle, #4fa7b5 6px, transparent 7px) 0 0/44px 18px, radial-gradient(circle, #f4c95d 5px, transparent 6px) 22px 0/44px 18px; }
+#journey { --band: repeating-linear-gradient(90deg, #f5e8cb 0 30px, #75513b 30px 34px); }
+.hero + section.seen h2, section.seen h2 { animation: paint 1.2s both; }
+#projects::after, #gallery::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 25% 0, #ffd45c40, transparent 45%), radial-gradient(ellipse at 75% 0, #ffd45c40, transparent 45%); }
+#projects { --band: linear-gradient(#d9a333, #7a4a0a); }
+#gallery { --band: linear-gradient(90deg, transparent, #fff6c0, transparent); }
+#contact { --band: linear-gradient(90deg, #e5a72d, #b5502c, #e5a72d); background: linear-gradient(transparent, #8a3f2acc 60%, #d98a1f), url("../assets/images/starry-night.jpg") bottom / cover; color: #fff3d4; }
+#contact::after { content: ""; position: absolute; left: 1rem; bottom: 1rem; width: 110px; height: 110px; background: url("../assets/images/sunflower.svg") center / contain; pointer-events: none; }
+.work { box-shadow: 0 24px 30px #000a; } .work h3 { transition: background-size .5s; background: linear-gradient(#f4c95daa, #f4c95daa) 0 90% / 0 40% no-repeat; }
+.work:hover h3, .work:focus-visible h3 { background-size: 100% 40%; }
+@media (max-width: 900px) {
+  .shift { transform: translate(245px, 169px) scale(.57); }
+  .artist-place { transform: translate(674px, 267px) scale(.3); }
+  #scenery { display: none; }
+  .brand { font-size: 1.3rem; }
+  #links.open { color: #2a2118; background: radial-gradient(#fff3d4, #d9b373); animation: paint .5s both; }
+  #links.open a { min-height: 44px; }
+  #gate-title { top: 70px; } #gate-title h2 { font-size: 2.2rem; }
+  .parchment { right: 4vw; bottom: .5rem; max-height: 52dvh; padding: 1.2rem 1.2rem .4rem; }
+  #question { font-size: 1.5rem; }
+  .parchment::before, .parchment::after { width: 34px; height: 34px; }
+}
+@media (max-width: 900px) { #gate-title { top: 1rem; padding-inline: .5rem; } }
+@media (max-height: 500px) { #gate-title { display: none; } .parchment { width: 360px; right: .5rem; max-height: 96dvh; } }
+@media (max-height: 500px) {
+  .shift { transform: translate(75px, 204px) scale(.57); }
+  .artist-place { transform: translate(514px, 302px) scale(.3); }
+}
+/* gate: brush reveal, breathing golden glow, light running around the frame */
+.gate-brush { animation: gate-brush 1.4s .4s ease-out both; }
+@keyframes gate-brush { from { clip-path: inset(-20% 120% -20% -20%); } to { clip-path: inset(-20%); } }
+.gate-aura { animation: aura 3.5s ease-in-out infinite alternate; }
+@keyframes aura { from { filter: drop-shadow(0 0 4px #ffd45c66); } to { filter: drop-shadow(0 0 14px #ffd45ccc); } }
+.shimmer { stroke: #fffbe0; stroke-width: 11; stroke-linecap: round; stroke-dasharray: 2 118; animation: shimmer 2.4s linear infinite; }
+@keyframes shimmer { to { stroke-dashoffset: -120; } }
+/* painter: coat sways, hat and head turn towards the visitor */
+.coat, .head { transform-box: fill-box; }
+.coat { transform-origin: 50% 0; animation: coat 3s ease-in-out infinite alternate; }
+@keyframes coat { to { transform: skewX(2.5deg); } }
+.head { transform-origin: 50% 90%; animation: head 7s 3s ease-in-out infinite; }
+@keyframes head { 0%, 45%, 100% { transform: none; } 55%, 85% { transform: rotate(9deg); } }
+.face { opacity: 0; animation: face 7s 3s ease-in-out infinite; }
+@keyframes face { 0%, 45%, 95%, 100% { opacity: 0; } 55%, 85% { opacity: 1; } }
+/* quiz: the parchment unrolls */
+.parchment:has(#quiz:not([hidden])) { mask: linear-gradient(#000 0 0) top / 100% 100% no-repeat; animation: unroll .9s ease-out; }
+@keyframes unroll { from { mask-size: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .lamp, .bloom { animation: none; } main section::before { scale: 1 1; } }

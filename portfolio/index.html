@@ -1,50 +1,194 @@
-<!doctype html>
-<html lang="vi">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Newton Quest | The Developer’s World</title>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link href="css/style.css" rel="stylesheet">
-<link href="css/intro.css" rel="stylesheet">
-<link href="css/nav.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[YOUR FULL NAME] | Beyond the Starry Night</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Caveat:wght@600&family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/gate.css">
+  <link rel="stylesheet" href="css/upgrade.css">
+  <script>
+    // true = intro runs on every load (testing). Set false before publishing: first visit only.
+    const ALWAYS_SHOW_INTRO = true;
+    let seen = false;
+    try {
+      const q = new URLSearchParams(location.search).get("intro");
+      if (q === "reset") localStorage.removeItem("gateSeen");
+      seen = !ALWAYS_SHOW_INTRO && !q && localStorage.getItem("gateSeen") === "1";
+    } catch {}
+    if (!seen) document.documentElement.classList.add("gated");
+  </script>
 </head>
 <body>
-<header class="topbar">
-  <div class="hud">
-    <i class="corner"></i><i class="corner"></i>
-    <a href="#world" class="logo">NEWTON QUEST</a>
-    <nav id="nav" aria-label="Menu chính"></nav>
-    <div class="tools">
-      <button id="cmd" class="tool" data-icon="search" title="Tìm (Ctrl+K)" aria-label="Tìm"></button>
-      <button id="theme" class="tool" data-icon="theme" title="Sáng/Tối" aria-label="Đổi giao diện sáng tối"></button>
-      <button class="snd tool" data-icon="sound" title="Âm thanh" aria-label="Âm thanh" aria-pressed="false"></button>
+  <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-name">
+    <svg viewBox="0 0 1280 1014" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset=".35" stop-color="#d99b25"/><stop offset=".65" stop-color="#ffe27a"/><stop offset="1" stop-color="#8a5a10"/></linearGradient>
+        <linearGradient id="wood" y2="1"><stop stop-color="#27477a"/><stop offset="1" stop-color="#171b2e"/></linearGradient>
+        <radialGradient id="halo"><stop stop-color="#fffbe0"/><stop offset=".3" stop-color="#ffd84d" stop-opacity=".65"/><stop offset="1" stop-color="#ffd84d" stop-opacity="0"/></radialGradient>
+        <filter id="brush" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence baseFrequency=".04 .11" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+        <filter id="swirl" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence baseFrequency=".007" numOctaves="2"/><feDisplacementMap id="warp" in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>
+        <mask id="hole" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="1014"><rect width="1280" height="1014" fill="#fff"/><path class="shift" d="M470 520V270A170 170 0 0 1 810 270V520Z" fill="#000"/></mask>
+      </defs>
+      <g id="world">
+        <g mask="url(#hole)"><image id="wall-image" href="assets/images/starry-night.jpg" width="1280" height="1014"/><circle class="star" cx="140" cy="49" r="55"/><circle class="star" cx="310" cy="36" r="32"/><circle class="star" cx="457" cy="44" r="44"/><circle class="star" cx="551" cy="71" r="36"/><circle class="star" cx="808" cy="94" r="60"/><circle class="star" cx="1203" cy="182" r="120"/><circle class="star" cx="930" cy="246" r="60"/><circle class="star" cx="314" cy="185" r="50"/><circle class="star" cx="431" cy="345" r="38"/><circle class="star" cx="62" cy="478" r="30"/><circle class="star" cx="174" cy="505" r="44"/><circle class="star" cx="471" cy="559" r="85"/></g>
+        <g class="shift"><ellipse id="glow" cx="640" cy="320" rx="290" ry="320" fill="url(#halo)" style="mix-blend-mode:screen"/></g>
+        <g class="shift"><g class="gate-aura"><g class="gate-brush"><g id="door-frame">
+          <g id="door-left"><path class="door-back" d="M470 520V270A170 170 0 0 1 640 100V520Z" fill="#14213f"/><g filter="url(#brush)"><path d="M470 520V270A170 170 0 0 1 640 100V520Z" fill="url(#wood)" stroke="url(#gold)" stroke-width="8"/><path d="M495 270h120v90h-120zM495 385h120v105h-120z" fill="none" stroke="url(#gold)" stroke-width="7"/><circle cx="618" cy="375" r="10" fill="url(#gold)"/></g></g><g id="door-right"><path class="door-back" d="M640 100A170 170 0 0 1 810 270V520H640Z" fill="#14213f"/><g filter="url(#brush)"><path d="M640 100A170 170 0 0 1 810 270V520H640Z" fill="url(#wood)" stroke="url(#gold)" stroke-width="8"/><path d="M665 270h120v90h-120zM665 385h120v105h-120z" fill="none" stroke="url(#gold)" stroke-width="7"/><circle cx="662" cy="375" r="10" fill="url(#gold)"/></g></g>
+          <g filter="url(#brush)" fill="none"><path d="M470 520V270A170 170 0 0 1 810 270V520Z" stroke="#4a2f0a" stroke-width="44"/><path d="M470 520V270A170 170 0 0 1 810 270V520Z" stroke="url(#gold)" stroke-width="32"/><path d="M470 520V270A170 170 0 0 1 810 270V520Z" stroke="#fff0a8" stroke-width="5" stroke-dasharray="3 15"/></g>
+          <path class="shimmer" d="M470 520V270A170 170 0 0 1 810 270V520Z" fill="none"/>
+          <g fill="none" stroke="url(#gold)" stroke-width="9" filter="url(#brush)"><path d="M436 520V250M844 520V250M418 520h62M800 520h62M418 250h50M812 250h50"/><path d="M565 92q-40-50 10-55q35 0 25 30M715 92q40-50-10-55q-35 0-25 30M605 75q35-75 70 0"/></g>
+          <circle class="symbol" cx="595" cy="106" r="17"/><circle class="symbol" cx="685" cy="106" r="17"/>
+        </g></g></g>
+        </g>
+        <g id="scenery" filter="url(#brush)">
+          <path d="M820 720q200-90 460-60v80H820z" fill="#0f1c38"/><path d="M900 660l35.0 -30l35.0 30v55h-70z" fill="#16264a" stroke="#4f7fae" stroke-width="3"/><path class="lamp" d="M912 672h12v18h-12zM946 672h12v18h-12z"/><path d="M985 625l31.0 -30l31.0 30v55h-62z" fill="#16264a" stroke="#4f7fae" stroke-width="3"/><path class="lamp" d="M997 637h12v18h-12zM1023 637h12v18h-12z"/><path d="M1055 668l42.0 -30l42.0 30v55h-84z" fill="#16264a" stroke="#4f7fae" stroke-width="3"/><path class="lamp" d="M1067 680h12v18h-12zM1115 680h12v18h-12z"/><path d="M1150 635l29.0 -30l29.0 30v55h-58z" fill="#16264a" stroke="#4f7fae" stroke-width="3"/><path class="lamp" d="M1162 647h12v18h-12zM1184 647h12v18h-12z"/><path d="M1205 672l35.0 -30l35.0 30v55h-70z" fill="#16264a" stroke="#4f7fae" stroke-width="3"/><path class="lamp" d="M1217 684h12v18h-12zM1251 684h12v18h-12z"/><path class="lamp" d="M1012 560h10v20h-10z"/><path d="M1000 625v-70l17-55 17 55v70" fill="none" stroke="#4f7fae" stroke-width="6"/>
+          <path d="M300 1014L415 630h50L640 1014z" fill="#8a6a35" stroke="#f4c95d" stroke-width="6" stroke-dasharray="30 14" opacity=".85"/>
+          <path d="M120 650h170M120 690h170M135 630v100M205 630v100M275 630v100" stroke="#6b4420" stroke-width="12"/>
+          <path d="M62.5 572.5q-12 60 4 140" stroke="#3f5a1e" stroke-width="8" fill="none"/><image class="bloom" href="assets/images/sunflower.svg" x="10" y="520" width="105" height="105"/><path d="M140.0 650.0q-12 60 4 140" stroke="#3f5a1e" stroke-width="8" fill="none"/><image class="bloom" href="assets/images/sunflower.svg" x="80" y="590" width="120" height="120"/><path d="M40.0 685.0q-12 60 4 140" stroke="#3f5a1e" stroke-width="8" fill="none"/><image class="bloom" href="assets/images/sunflower.svg" x="-5" y="640" width="90" height="90"/><path d="M202.5 682.5q-12 60 4 140" stroke="#3f5a1e" stroke-width="8" fill="none"/><image class="bloom" href="assets/images/sunflower.svg" x="165" y="645" width="75" height="75"/>
+        </g>
+        <g class="artist-place"><g id="artist"><g filter="url(#brush)" stroke="#e5b552" stroke-width="2">
+          <path d="M262 640l-6 55h20l12-50 14 50h20l-10-60z" fill="#111a30"/>
+          <g class="coat"><path d="M258 520q30-20 60 0l8 50 20 85q-55 22-112 0l18-85z" fill="#1d3557"/>
+          <path d="M286 525v128M262 545l-6 90M312 545l12 90" fill="none" stroke="#4f7fae" stroke-width="4"/></g>
+          <g class="head"><circle cx="288" cy="493" r="20" fill="#8a4f24"/><g class="face"><ellipse cx="288" cy="501" rx="14" ry="11" fill="#e8b98a" stroke="none"/><path d="M280 498h5M292 498h5" stroke="#2a2118" stroke-width="3"/><path d="M279 506q9 10 18 0" fill="#8a4f24" stroke="none"/></g><path d="M250 486q38 14 76 0q-12-8-18-8q0-30-20-28q-24-2-20 28q-10 2-18 8z" fill="#202840"/></g>
+          <ellipse cx="240" cy="565" rx="24" ry="30" fill="#c89452"/><circle cx="232" cy="552" r="6" fill="#2f5fa8"/><circle cx="246" cy="570" r="6" fill="#b53c2c"/>
+          <path d="M325 570l34 70" stroke="#e9d3a0" stroke-width="5"/></g></g></g>
+      </g>
+    </svg>
+    <div id="veil"></div>
+    <div id="ember" aria-hidden="true"></div>
+    <canvas id="sparks" width="0" height="0" aria-hidden="true"></canvas>
+    <div id="gate-title"><h2 id="gate-name">The Starry Gate</h2><p>A Secret Beyond the Starry Night</p></div>
+    <div class="parchment">
+      <p id="say" aria-live="polite"></p>
+      <div id="quiz" hidden>
+        <p class="meta"><span id="step"></span><span>Secrets: <b id="count">0 / 2</b></span></p>
+        <h3 id="heading"></h3>
+        <p id="question" aria-live="polite"></p>
+        <div id="options" role="group" aria-labelledby="question"></div>
+      </div>
+      <button class="btn" id="action" type="button" hidden></button>
+    <button class="btn ghost skip" id="skip" type="button">Skip intro</button>
     </div>
-    <button id="burger" aria-expanded="false" aria-controls="nav" aria-label="Mở menu"><i></i><i></i><i></i></button>
   </div>
-</header>
-<main>
-  <section id="world" aria-label="Bản đồ game">
-    <p id="quest" role="status"></p>
-    <canvas id="game" width="480" height="300" tabindex="0" aria-label="Di chuyển bằng WASD hoặc phím mũi tên, E để tương tác"></canvas>
-    <div id="pad"><button data-k="a">◀</button><button data-k="w">▲</button><button data-k="s">▼</button><button data-k="d">▶</button><button id="act">E</button></div>
-    <p>WASD / mũi tên: đi · Shift: chạy · E: tương tác · Click công trình: đi tới</p>
-  </section>
-  <section id="home"></section><section id="about"></section><section id="goal"></section>
-  <section id="skills"></section><section id="education"></section><section id="projects"></section>
-  <section id="achievements"></section>
-  <section id="contact"><h2>Contact Portal</h2><div id="links"></div>
-    <form novalidate>
-      <label>Name<input name="name" maxlength="60" required></label>
-      <label>Email<input name="email" type="email" maxlength="100" required></label>
-      <label>Subject<input name="subject" maxlength="100" required></label>
-      <label>Message<textarea name="message" maxlength="1000" rows="5" required></textarea></label>
-      <p id="count">0/1000</p><button>Soạn email</button><p id="status" role="status"></p>
-    </form>
-  </section>
-</main>
-<footer>Newton Quest · <button id="cv">Download CV</button> <button id="replay">Replay Intro</button></footer>
-<dialog id="box"><button id="close">Đóng (Esc)</button><div id="content"></div></dialog>
-<div id="toast" role="status"></div>
-<script src="js/data.js"></script><script src="js/ui.js"></script><script src="js/nav.js"></script><script src="js/art.js"></script><script src="js/game.js"></script><script src="js/intro.js"></script>
+
+  <div id="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="progress" aria-hidden="true"></div>
+  <div class="shoot" aria-hidden="true"></div>
+  <header class="nav">
+    <button id="logo" class="icon" aria-label="Sunflower logo"><img src="assets/images/sunflower.svg" alt="" width="44" height="44"></button><span class="brand">Van Gogh<small>Portfolio</small></span>
+    <button id="menu" class="icon" aria-expanded="false" aria-controls="links" aria-label="Menu">☰</button>
+    <nav id="links" aria-label="Main">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#goals">Goals</a><a href="#skills">Skills</a>
+      <a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+    </nav>
+    <button id="theme" class="icon" aria-label="Toggle light mode" aria-pressed="false">◐</button>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <canvas id="painting" aria-hidden="true"></canvas>
+      <div class="hero-text">
+        <h1>[YOUR FULL NAME]</h1>
+        <p class="script">Computer Science Student | Aspiring Data Engineer | Developer</p>
+        <p>A passionate developer who transforms ideas into meaningful digital experiences through code, creativity, and curiosity.</p>
+        <a class="btn explore" href="#about">Explore my world</a>
+        <a class="btn cv" href="docs/cv.pdf" download>Download my CV</a>
+      </div>
+      <img class="portrait tilt" src="assets/images/portrait-placeholder.jpg" alt="Portrait of [YOUR FULL NAME]" width="300" height="380">
+    </section>
+
+    <section id="about" class="reveal">
+      <h2>The Artist’s Journal</h2>
+      <div class="canvas split">
+        <figure><img src="assets/images/portrait-placeholder.jpg" alt="[YOUR PROFILE PHOTO]" width="240" height="304" loading="lazy"><figcaption class="script sign">[Your signature] 🌻</figcaption></figure>
+        <div>
+          <dl><dt>Name</dt><dd>[YOUR FULL NAME]</dd><dt>University</dt><dd>[YOUR UNIVERSITY]</dd><dt>Major</dt><dd>[YOUR MAJOR]</dd><dt>Year</dt><dd>[YOUR YEAR OF STUDY]</dd><dt>Orientation</dt><dd>Data Engineering</dd></dl>
+          <p class="script">“I build with logic, explore with curiosity, and create with imagination.”</p>
+          <details><summary class="btn">Discover my story</summary><p>[YOUR SHORT PERSONAL INTRODUCTION: what drew you to computing and what you enjoy building.]</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="goals" class="wheat reveal">
+      <h2>The Golden Horizon</h2>
+      <ol class="cards">
+        <li class="canvas"><h3>Current chapter</h3><p>Computer Science Student</p></li>
+        <li class="canvas"><h3>Next chapter</h3><p>Data Engineering Internship</p></li>
+        <li class="canvas"><h3>Future vision</h3><p>Building scalable data systems and meaningful technology</p></li>
+      </ol>
+    </section>
+
+    <section id="skills" class="reveal">
+      <h2>The Artist’s Palette</h2>
+      <div class="filters" data-target="skills" aria-label="Filter skills"></div>
+      <div id="palette" class="palette"></div>
+      <p id="skill-info" aria-live="polite">Choose a paint spot to see the skill.</p>
+    </section>
+
+    <section id="journey" class="reveal">
+      <h2>The Journey Through Time</h2>
+      <ol class="timeline">
+        <li class="canvas"><h3>[YEAR – YEAR] · [YOUR UNIVERSITY]</h3><p>[YOUR MAJOR]. Relevant courses: [COURSES]. Accomplishment: [REAL ACCOMPLISHMENT OR REMOVE].</p></li>
+        <li class="canvas"><h3>[YEAR] · [ACTIVITY OR UNIVERSITY PROJECT]</h3><p>[What you did and what you learned.]</p></li>
+      </ol>
+    </section>
+
+    <section id="projects" class="museum reveal">
+      <h2>The Masterpiece Gallery</h2>
+      <div class="filters" data-target="projects" aria-label="Filter projects"></div>
+      <div id="works" class="cards"></div>
+    </section>
+
+    <section id="gallery" class="wheat reveal">
+      <h2>The Gallery of Inspiration</h2>
+      <div class="cards">
+        <article class="canvas"><h3>🌻 Certificates and awards</h3><p>Chưa có. No certificates or awards yet — the journey continues.</p></article>
+        <article class="canvas"><h3>🎨 Hobbies</h3><p>[YOUR HOBBIES]</p></article>
+        <article class="canvas"><h3>✨ Activities and interests</h3><p>[YOUR ACTIVITIES AND INTERESTS]</p></article>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <h2>The Sunflower Sunset</h2>
+      <div class="canvas split">
+        <div>
+          <p>Email: [YOUR EMAIL]</p><p>GitHub: [YOUR GITHUB]</p><p>LinkedIn: [YOUR LINKEDIN]</p>
+          <a class="btn" href="docs/cv.pdf" download>Download my CV</a>
+          <a class="btn" href="#home">Back to the starry night</a>
+        </div>
+        <form id="form" novalidate>
+          <label>Name <input name="name" autocomplete="name" required></label>
+          <label>Email <input name="email" type="email" autocomplete="email" required></label>
+          <label>Subject <input name="subject" required></label>
+          <label>Message <textarea name="message" rows="4" required></textarea></label>
+          <button class="btn">Check message</button>
+          <p id="status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="script sign">[YOUR FULL NAME]</p>
+    <p>Beyond the Starry Night. “Every journey begins with a single brushstroke.”</p>
+    <p>GitHub: [YOUR GITHUB] · © <span id="year"></span></p>
+    <a class="btn ghost" href="#home">Back to top</a>
+    <button class="btn ghost" id="replay">Replay intro</button>
+    <p><small>Painting: Vincent van Gogh, The Starry Night, 1889.</small></p>
+  </footer>
+
+  <dialog id="modal" aria-labelledby="modal-title"><h3 id="modal-title"></h3><div id="modal-body"></div><form method="dialog"><button class="btn">Close</button></form></dialog>
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/painting.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/gsap.min.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/gate.js"></script>
+  <script src="js/upgrade.js"></script>
 </body>
 </html>

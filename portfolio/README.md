@@ -1,27 +1,49 @@
-# Newton Quest
+# Beyond the Starry Night
+A Van Gogh inspired single-page portfolio in HTML5, CSS3 and vanilla JavaScript. Fonts come from Google Fonts.
 
-## Chạy trên Windows
-Chuột phải file ZIP → Extract All → mở thư mục → bấm đúp `index.html` (Chrome/Edge). Không cần cài gì. Mất mạng chỉ đổi sang font dự phòng.
-Intro chạy một lần mỗi phiên; xem lại bằng nút "Replay Intro" ở cuối trang (code: js/intro.js, css/intro.css).
+## Run
+Open `index.html` in a browser, or run `python3 -m http.server` here and visit http://localhost:8000.
+The Starry Gate intro (`js/gate.js`, `js/quiz.js`, `css/gate.css`, GSAP in `js/gsap.min.js`) runs on every load while `ALWAYS_SHOW_INTRO = true` (index.html). Set it to `false` to show it on the first visit only; `?intro=1` replays, `?intro=reset` clears `gateSeen`. Use Replay intro in the footer to see it again.
 
-## Chỉnh sửa (js/data.js)
-- Thông tin: thay các chỗ trong `[...]`.
-- Ảnh: chép vào `assets/images/`, sửa `avatar`.
-- CV: chép vào `assets/`, sửa `cv`.
-- Dự án: thêm/xóa một dòng `{name, tags, desc, tech, features, role, github, demo}` trong `projects`. Link phải bắt đầu bằng http.
+## Files
+- `index.html`: content
+- `css/style.css`: design, animations, responsive rules
+- `js/projects.js`: project data
+- `js/main.js`: interactions
+- `css/hero.css`, `js/hero.js`: living painting and intro (WebGL)
+- `js/painting.js`: the painting as a data URI
+- Artwork: Vincent van Gogh, The Starry Night (1889), public domain
+- `assets/images/`, `docs/cv.pdf`: portrait and CV (both placeholders)
 
-## Đối chiếu rubric
-| Tiêu chí | Vị trí |
-|---|---|
-| Header, menu | index.html header, nav |
-| Giới thiệu, mục tiêu, kỹ năng, học vấn | #about, #goal, #skills, #education |
-| Dự án, thành tích | #projects, #achievements |
-| HTML semantic, form, alt | index.html |
-| Layout, thẩm mỹ, responsive, CSS3 | css/style.css |
-| JavaScript, tương tác | js/ui.js, js/game.js |
-| Kiểm tra form | js/ui.js (gửi qua mailto) |
-| Clean code, tổ chức | css/, js/, assets/ |
-| Sáng tạo | bản đồ, quest, huy hiệu, phòng bí mật, arcade |
+## Customize before submitting
+- Every `[...]` placeholder in `index.html` and `js/projects.js`
+- The portrait (both `src` attributes) and `docs/cv.pdf`
+- The skills list in `js/main.js` (keep only what you know), goals and subtitle
+- Contact details: turn them into real links
 
-## Giới hạn của bản này
-Sprite và công trình vẽ bằng code (js/art.js). Chưa có NPC, camera zoom, chuyển cảnh riêng giữa các khu, CRT bật/tắt và nhạc nền. Ảnh dự án là hình minh họa.
+## Interactive features
+Intro with skip, parallax, mobile menu, light mode, scroll reveal, active navigation, skill filter and palette,
+project filter, tilt and modal, form validation, CV download, back to top, sunflower easter egg (5 clicks).
+
+## Rubric checklist
+| # | Criterion | Where |
+|---|---|---|
+|1|Header, navbar, banner|Navbar and hero|
+|2|Introduction|Hero and About (needs your details)|
+|3|Career goals|Horizon section|
+|4|Skills|Palette|
+|5|Education, experience|Journey (needs your details)|
+|6|Two projects|Masterpieces (needs real data, images, links)|
+|7|Certificates, hobbies|Gallery, shows "Chưa có"|
+|8|Semantic HTML|header, nav, main, section, article, footer|
+|9|Layout|Flexbox and Grid|
+|10|Visual design|Shared colour variables and fonts|
+|11|Responsive|900px and 480px breakpoints|
+|12|CSS3|Hover, transition, transform, keyframes|
+|13|JavaScript|DOM and event listeners|
+|14|Interactive functions|List above|
+|15|Contact form|Validated in JavaScript; does not send|
+|16|Clean code|Shared helpers, consistent naming|
+|17|Organization|Separate css, js, assets, docs|
+|18|Personalization|**Not met until you replace the placeholders**|
+|19|Creativity|Painted intro, palette, museum gallery|
