@@ -7,8 +7,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Caveat:wght@600&family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/hero.css">
-  <link rel="stylesheet" href="css/gate.css">
-  <link rel="stylesheet" href="css/upgrade.css">
+  <link rel="stylesheet" href="css/gate.css?v=3">
+  <link rel="stylesheet" href="css/upgrade.css?v=3">
+  <link rel="stylesheet" href="css/museum.css">
   <script>
     // true = intro runs on every load (testing). Set false before publishing: first visit only.
     const ALWAYS_SHOW_INTRO = true;
@@ -30,12 +31,22 @@
         <radialGradient id="halo"><stop stop-color="#fffbe0"/><stop offset=".3" stop-color="#ffd84d" stop-opacity=".65"/><stop offset="1" stop-color="#ffd84d" stop-opacity="0"/></radialGradient>
         <filter id="brush" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence baseFrequency=".04 .11" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
         <filter id="swirl" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence baseFrequency=".007" numOctaves="2"/><feDisplacementMap id="warp" in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>
-        <mask id="hole" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="1014"><rect width="1280" height="1014" fill="#fff"/><path class="shift" d="M470 520V270A170 170 0 0 1 810 270V520Z" fill="#000"/></mask>
       </defs>
       <g id="world">
-        <g mask="url(#hole)"><image id="wall-image" href="assets/images/starry-night.jpg" width="1280" height="1014"/><circle class="star" cx="140" cy="49" r="55"/><circle class="star" cx="310" cy="36" r="32"/><circle class="star" cx="457" cy="44" r="44"/><circle class="star" cx="551" cy="71" r="36"/><circle class="star" cx="808" cy="94" r="60"/><circle class="star" cx="1203" cy="182" r="120"/><circle class="star" cx="930" cy="246" r="60"/><circle class="star" cx="314" cy="185" r="50"/><circle class="star" cx="431" cy="345" r="38"/><circle class="star" cx="62" cy="478" r="30"/><circle class="star" cx="174" cy="505" r="44"/><circle class="star" cx="471" cy="559" r="85"/></g>
-        <g class="shift"><ellipse id="glow" cx="640" cy="320" rx="290" ry="320" fill="url(#halo)" style="mix-blend-mode:screen"/></g>
-        <g class="shift"><g class="gate-aura"><g class="gate-brush"><g id="door-frame">
+        <g><image id="wall-image" href="assets/images/starry-night.jpg" width="1280" height="1014"/><circle class="star" cx="140" cy="49" r="55"/><circle class="star" cx="310" cy="36" r="32"/><circle class="star" cx="457" cy="44" r="44"/><circle class="star" cx="551" cy="71" r="36"/><circle class="star" cx="808" cy="94" r="60"/><circle class="star" cx="1203" cy="182" r="120"/><circle class="star" cx="930" cy="246" r="60"/><circle class="star" cx="314" cy="185" r="50"/><circle class="star" cx="431" cy="345" r="38"/><circle class="star" cx="62" cy="478" r="30"/><circle class="star" cx="174" cy="505" r="44"/><circle class="star" cx="471" cy="559" r="85"/></g>
+        <g id="scenery" filter="url(#brush)">
+          <path d="M820 720q200-90 460-60v80H820z" fill="#0f1c38"/><path d="M900 660l35.0 -30l35.0 30v55h-70z" fill="#16264a" stroke="#4f7fae" stroke-width="3"/><path class="lamp" d="M912 672h12v18h-12zM946 672h12v18h-12z"/><path d="M985 625l31.0 -30l31.0 30v55h-62z" fill="#16264a" stroke="#4f7fae" stroke-width="3"/><path class="lamp" d="M997 637h12v18h-12zM1023 637h12v18h-12z"/><path d="M1055 668l42.0 -30l42.0 30v55h-84z" fill="#16264a" stroke="#4f7fae" stroke-width="3"/><path class="lamp" d="M1067 680h12v18h-12zM1115 680h12v18h-12z"/><path d="M1150 635l29.0 -30l29.0 30v55h-58z" fill="#16264a" stroke="#4f7fae" stroke-width="3"/><path class="lamp" d="M1162 647h12v18h-12zM1184 647h12v18h-12z"/><path d="M1205 672l35.0 -30l35.0 30v55h-70z" fill="#16264a" stroke="#4f7fae" stroke-width="3"/><path class="lamp" d="M1217 684h12v18h-12zM1251 684h12v18h-12z"/><path class="lamp" d="M1012 560h10v20h-10z"/><path d="M1000 625v-70l17-55 17 55v70" fill="none" stroke="#4f7fae" stroke-width="6"/>
+          <path d="M120 650h170M120 690h170M135 630v100M205 630v100M275 630v100" stroke="#6b4420" stroke-width="12"/>
+          <path d="M62.5 572.5q-12 60 4 140" stroke="#3f5a1e" stroke-width="8" fill="none"/><image class="bloom" href="assets/images/sunflower.svg" x="10" y="520" width="105" height="105"/><path d="M140.0 650.0q-12 60 4 140" stroke="#3f5a1e" stroke-width="8" fill="none"/><image class="bloom" href="assets/images/sunflower.svg" x="80" y="590" width="120" height="120"/><path d="M40.0 685.0q-12 60 4 140" stroke="#3f5a1e" stroke-width="8" fill="none"/><image class="bloom" href="assets/images/sunflower.svg" x="-5" y="640" width="90" height="90"/><path d="M202.5 682.5q-12 60 4 140" stroke="#3f5a1e" stroke-width="8" fill="none"/><image class="bloom" href="assets/images/sunflower.svg" x="165" y="645" width="75" height="75"/>
+        </g>
+        </g>
+    </svg>
+    <div id="stage" aria-hidden="true">
+      <svg class="gate-portal" viewBox="400 20 480 540">
+        <ellipse cx="640" cy="540" rx="250" ry="17" fill="#050a18" opacity=".6"/>
+        <path d="M605 548h70L790 690H490z" fill="#8a6a35" stroke="#f4c95d" stroke-width="5" stroke-dasharray="26 12" opacity=".8"/>
+        <g><ellipse id="glow" cx="640" cy="320" rx="290" ry="320" fill="url(#halo)" style="mix-blend-mode:screen"/></g>
+        <g><g class="gate-aura"><g class="gate-brush"><g id="door-frame">
           <g id="door-left"><path class="door-back" d="M470 520V270A170 170 0 0 1 640 100V520Z" fill="#14213f"/><g filter="url(#brush)"><path d="M470 520V270A170 170 0 0 1 640 100V520Z" fill="url(#wood)" stroke="url(#gold)" stroke-width="8"/><path d="M495 270h120v90h-120zM495 385h120v105h-120z" fill="none" stroke="url(#gold)" stroke-width="7"/><circle cx="618" cy="375" r="10" fill="url(#gold)"/></g></g><g id="door-right"><path class="door-back" d="M640 100A170 170 0 0 1 810 270V520H640Z" fill="#14213f"/><g filter="url(#brush)"><path d="M640 100A170 170 0 0 1 810 270V520H640Z" fill="url(#wood)" stroke="url(#gold)" stroke-width="8"/><path d="M665 270h120v90h-120zM665 385h120v105h-120z" fill="none" stroke="url(#gold)" stroke-width="7"/><circle cx="662" cy="375" r="10" fill="url(#gold)"/></g></g>
           <g filter="url(#brush)" fill="none"><path d="M470 520V270A170 170 0 0 1 810 270V520Z" stroke="#4a2f0a" stroke-width="44"/><path d="M470 520V270A170 170 0 0 1 810 270V520Z" stroke="url(#gold)" stroke-width="32"/><path d="M470 520V270A170 170 0 0 1 810 270V520Z" stroke="#fff0a8" stroke-width="5" stroke-dasharray="3 15"/></g>
           <path class="shimmer" d="M470 520V270A170 170 0 0 1 810 270V520Z" fill="none"/>
@@ -43,21 +54,18 @@
           <circle class="symbol" cx="595" cy="106" r="17"/><circle class="symbol" cx="685" cy="106" r="17"/>
         </g></g></g>
         </g>
-        <g id="scenery" filter="url(#brush)">
-          <path d="M820 720q200-90 460-60v80H820z" fill="#0f1c38"/><path d="M900 660l35.0 -30l35.0 30v55h-70z" fill="#16264a" stroke="#4f7fae" stroke-width="3"/><path class="lamp" d="M912 672h12v18h-12zM946 672h12v18h-12z"/><path d="M985 625l31.0 -30l31.0 30v55h-62z" fill="#16264a" stroke="#4f7fae" stroke-width="3"/><path class="lamp" d="M997 637h12v18h-12zM1023 637h12v18h-12z"/><path d="M1055 668l42.0 -30l42.0 30v55h-84z" fill="#16264a" stroke="#4f7fae" stroke-width="3"/><path class="lamp" d="M1067 680h12v18h-12zM1115 680h12v18h-12z"/><path d="M1150 635l29.0 -30l29.0 30v55h-58z" fill="#16264a" stroke="#4f7fae" stroke-width="3"/><path class="lamp" d="M1162 647h12v18h-12zM1184 647h12v18h-12z"/><path d="M1205 672l35.0 -30l35.0 30v55h-70z" fill="#16264a" stroke="#4f7fae" stroke-width="3"/><path class="lamp" d="M1217 684h12v18h-12zM1251 684h12v18h-12z"/><path class="lamp" d="M1012 560h10v20h-10z"/><path d="M1000 625v-70l17-55 17 55v70" fill="none" stroke="#4f7fae" stroke-width="6"/>
-          <path d="M300 1014L415 630h50L640 1014z" fill="#8a6a35" stroke="#f4c95d" stroke-width="6" stroke-dasharray="30 14" opacity=".85"/>
-          <path d="M120 650h170M120 690h170M135 630v100M205 630v100M275 630v100" stroke="#6b4420" stroke-width="12"/>
-          <path d="M62.5 572.5q-12 60 4 140" stroke="#3f5a1e" stroke-width="8" fill="none"/><image class="bloom" href="assets/images/sunflower.svg" x="10" y="520" width="105" height="105"/><path d="M140.0 650.0q-12 60 4 140" stroke="#3f5a1e" stroke-width="8" fill="none"/><image class="bloom" href="assets/images/sunflower.svg" x="80" y="590" width="120" height="120"/><path d="M40.0 685.0q-12 60 4 140" stroke="#3f5a1e" stroke-width="8" fill="none"/><image class="bloom" href="assets/images/sunflower.svg" x="-5" y="640" width="90" height="90"/><path d="M202.5 682.5q-12 60 4 140" stroke="#3f5a1e" stroke-width="8" fill="none"/><image class="bloom" href="assets/images/sunflower.svg" x="165" y="645" width="75" height="75"/>
-        </g>
-        <g class="artist-place"><g id="artist"><g filter="url(#brush)" stroke="#e5b552" stroke-width="2">
+      </svg>
+      <svg class="artist-character" viewBox="210 445 156 258">
+        <ellipse cx="286" cy="696" rx="62" ry="7" fill="#050a18" opacity=".6"/>
+        <g id="artist"><g filter="url(#brush)" stroke="#e5b552" stroke-width="2">
           <path d="M262 640l-6 55h20l12-50 14 50h20l-10-60z" fill="#111a30"/>
           <g class="coat"><path d="M258 520q30-20 60 0l8 50 20 85q-55 22-112 0l18-85z" fill="#1d3557"/>
           <path d="M286 525v128M262 545l-6 90M312 545l12 90" fill="none" stroke="#4f7fae" stroke-width="4"/></g>
           <g class="head"><circle cx="288" cy="493" r="20" fill="#8a4f24"/><g class="face"><ellipse cx="288" cy="501" rx="14" ry="11" fill="#e8b98a" stroke="none"/><path d="M280 498h5M292 498h5" stroke="#2a2118" stroke-width="3"/><path d="M279 506q9 10 18 0" fill="#8a4f24" stroke="none"/></g><path d="M250 486q38 14 76 0q-12-8-18-8q0-30-20-28q-24-2-20 28q-10 2-18 8z" fill="#202840"/></g>
           <ellipse cx="240" cy="565" rx="24" ry="30" fill="#c89452"/><circle cx="232" cy="552" r="6" fill="#2f5fa8"/><circle cx="246" cy="570" r="6" fill="#b53c2c"/>
-          <path d="M325 570l34 70" stroke="#e9d3a0" stroke-width="5"/></g></g></g>
-      </g>
-    </svg>
+          <path d="M325 570l34 70" stroke="#e9d3a0" stroke-width="5"/></g></g>
+      </svg>
+    </div>
     <div id="veil"></div>
     <div id="ember" aria-hidden="true"></div>
     <canvas id="sparks" width="0" height="0" aria-hidden="true"></canvas>
@@ -188,7 +196,9 @@
   <script src="js/hero.js"></script>
   <script src="js/gsap.min.js"></script>
   <script src="js/quiz.js"></script>
-  <script src="js/gate.js"></script>
+  <script src="js/gate.js?v=3"></script>
   <script src="js/upgrade.js"></script>
+  <script src="js/museum.js"></script>
+  <script src="js/falling.js"></script>
 </body>
 </html>

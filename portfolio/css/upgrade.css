@@ -65,9 +65,6 @@ html:not(.gated) .shoot { position: absolute; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .shoot, .dab, #wipe { display: none; } #gate > svg, .hero .portrait { translate: none; transform: none; } }
 
 /* 2.0: reference-led gate */
-/* gate and painter: translate = position in the painting, scale = size */
-.shift { transform: translate(75px, 329px) scale(.57); }
-.artist-place { transform: translate(514px, 427px) scale(.3); }
 #glow { opacity: .6; }
 .lamp { fill: #ffd45c; animation: lamp 4s ease-in-out infinite alternate; }
 @keyframes lamp { to { opacity: .55; } }
@@ -110,8 +107,6 @@ main section.seen::before { scale: 1 1; }
 .work { box-shadow: 0 24px 30px #000a; } .work h3 { transition: background-size .5s; background: linear-gradient(#f4c95daa, #f4c95daa) 0 90% / 0 40% no-repeat; }
 .work:hover h3, .work:focus-visible h3 { background-size: 100% 40%; }
 @media (max-width: 900px) {
-  .shift { transform: translate(245px, 169px) scale(.57); }
-  .artist-place { transform: translate(674px, 267px) scale(.3); }
   #scenery { display: none; }
   .brand { font-size: 1.3rem; }
   #links.open { color: #2a2118; background: radial-gradient(#fff3d4, #d9b373); animation: paint .5s both; }
@@ -123,10 +118,6 @@ main section.seen::before { scale: 1 1; }
 }
 @media (max-width: 900px) { #gate-title { top: 1rem; padding-inline: .5rem; } }
 @media (max-height: 500px) { #gate-title { display: none; } .parchment { width: 360px; right: .5rem; max-height: 96dvh; } }
-@media (max-height: 500px) {
-  .shift { transform: translate(75px, 204px) scale(.57); }
-  .artist-place { transform: translate(514px, 302px) scale(.3); }
-}
 /* gate: brush reveal, breathing golden glow, light running around the frame */
 .gate-brush { animation: gate-brush 1.4s .4s ease-out both; }
 @keyframes gate-brush { from { clip-path: inset(-20% 120% -20% -20%); } to { clip-path: inset(-20%); } }
@@ -145,4 +136,28 @@ main section.seen::before { scale: 1 1; }
 /* quiz: the parchment unrolls */
 .parchment:has(#quiz:not([hidden])) { mask: linear-gradient(#000 0 0) top / 100% 100% no-repeat; animation: unroll .9s ease-out; }
 @keyframes unroll { from { mask-size: 100% 0; } }
+/* Intro layout. Gate and painter are sized by screen HEIGHT, so they are never cut off.
+   --panel = width of the quiz; the gate is centred in the space left of it. */
+#gate { --panel: clamp(400px, 37vw, 720px); }
+#stage { position: absolute; left: 0; right: calc(var(--panel) + 4vw); bottom: 10vh; display: flex; justify-content: center; align-items: flex-end; gap: 2vw; pointer-events: none; }
+#stage svg { flex: none; overflow: visible; }
+.gate-portal { height: clamp(150px, 39vh, 600px); aspect-ratio: 480 / 540; }
+.artist-character { height: clamp(70px, 17vh, 260px); aspect-ratio: 156 / 258; margin-bottom: .4vh; filter: drop-shadow(0 0 2px #ffe9a0) drop-shadow(0 0 14px #ffc93c99); }
+.parchment { width: var(--panel); right: 3vw; bottom: 5vh; max-height: 76vh; padding-inline: clamp(1.5rem, 3vw, 4rem); }
+#gate-title { top: 2vh; }
+#gate-title h2 { font-size: clamp(2rem, min(8vh, 6vw), 5rem); }
+#gate-title p { font-size: clamp(1rem, 3vh, 1.8rem); line-height: 1.3; margin: 0; }
+@media (max-width: 900px) {
+  #stage { right: 0; bottom: auto; top: 11vh; top: 11dvh; gap: 5vw; }
+  .gate-portal { height: min(28vh, 62vw); height: min(28dvh, 62vw); }
+  .artist-character { height: min(14vh, 31vw); height: min(14dvh, 31vw); }
+  .parchment { width: 92vw; right: 4vw; bottom: .5rem; max-height: 53dvh; padding-inline: 1.2rem; }
+  #gate-title { top: 1rem; }
+}
+@media (max-height: 500px) {
+  #stage { right: 370px; top: auto; bottom: 12vh; gap: 2vw; }
+  .gate-portal { height: 44vh; }
+  .artist-character { height: 19vh; }
+  .parchment { width: 360px; right: .5rem; bottom: .3rem; max-height: 96dvh; }
+}
 @media (prefers-reduced-motion: reduce) { .lamp, .bloom { animation: none; } main section::before { scale: 1 1; } }

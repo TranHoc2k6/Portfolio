@@ -128,8 +128,10 @@
     action.hidden = true;
     if (!animate()) return enterPortfolio(true);
     const swirl = { amount: 0 };
-    // middle of the archway, wherever CSS has placed the gate
-    const door = new DOMMatrix(getComputedStyle(el(".shift")).transform).transformPoint({ x: 640, y: 310 });
+    // middle of the archway on screen: the camera flies towards this point
+    const box = el(".gate-portal").getBoundingClientRect();
+    const x = box.left + box.width / 2, y = box.top + box.height * (290 / 540);
+    const inWorld = new DOMPoint(x, y).matrixTransform(el("#world").getScreenCTM().inverse());
     el("#wall-image").setAttribute("filter", "url(#swirl)");
     timeline?.progress(1);
     timeline = gsap.timeline({ onComplete: () => enterPortfolio() })
@@ -138,7 +140,7 @@
       .to(".star", { scale: 1.5, transformOrigin: "50% 50%", duration: 1, stagger: 0.07 }, 0.3)
       .fromTo("#painting", { scale: 1 }, { scale: 1.3, duration: 2.6, ease: "power3.in" }, 3)
       .add(() => document.querySelector("#wipe").classList.add("run"), 4.4)
-      .to("#artist", { x: -130, duration: 0.9 }, 0.5)
+      .to("#artist", { x: -45, duration: 0.9 }, 0.5)
       .add(() => { gate.classList.add("open"); sparks(); }, 1)
       .to("#door-left", { scaleX: 0.06, skewY: -8, svgOrigin: "470 520", duration: 1.5, ease: "power2.inOut" }, 1)
       .to("#door-right", { scaleX: 0.06, skewY: 8, svgOrigin: "810 520", duration: 1.5, ease: "power2.inOut" }, 1)
@@ -149,7 +151,8 @@
       .to(".parchment, #gate-title", { opacity: 0, duration: 0.5 }, 2)
       .add(() => el("#wall-image").removeAttribute("filter"), 3)
       // The camera flies through the archway; the live hero behind it fills the screen.
-      .to("#world", { scale: 15, svgOrigin: `${door.x} ${door.y}`, duration: 2.6, ease: "power3.in" }, 3)
+      .to("#world", { scale: 8.5, svgOrigin: `${inWorld.x} ${inWorld.y}`, duration: 2.6, ease: "power3.in" }, 3)
+      .to("#stage", { scale: 16, transformOrigin: `${x}px ${y - el("#stage").offsetTop}px`, duration: 2.6, ease: "power3.in" }, 3)
       .to("#glow, #sparks", { opacity: 0, duration: 1 }, 4.4)
       .to(swirl, { amount: 0, duration: 1, onUpdate: () => { window.paintingSwirl = swirl.amount; } }, 4.6);
   }

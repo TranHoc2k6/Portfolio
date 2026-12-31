@@ -1,0 +1,45 @@
+main section:not(.hero){position:relative;min-height:90vh;isolation:isolate;overflow:hidden}
+main section:not(.hero)>:not(.scene){position:relative;z-index:1}
+.scene{position:absolute;inset:0;z-index:0;pointer-events:none}
+.scene i{position:absolute;display:block;translate:0 calc((var(--p,.5) - .5)*var(--d,-60px))}
+/* About: painter's room */
+#about{background:linear-gradient(#172a4d 72%,#5a3a22 72%);color:var(--cream)}
+#about .frame{right:6%;top:4rem;width:min(30vw,300px);aspect-ratio:1.26;background:url(../assets/images/starry-night.jpg) center/cover;border:12px ridge var(--sun);box-shadow:0 20px 40px #0008}
+#about .light{--d:120px;left:-5%;top:0;width:45%;height:100%;background:linear-gradient(115deg,#f4c95d55,transparent 65%);clip-path:polygon(0 0,35% 0,100% 100%,30% 100%)}
+#about .split{margin-top:10rem;perspective:1400px;background:linear-gradient(90deg,#f5e8cb 49.5%,#b99b6a 50%,#fbf0d4 51%)}
+.flip{animation:flip .7s ease-in-out;transform-origin:left center}
+@keyframes flip{50%{transform:rotateY(-24deg);filter:brightness(.82)}}
+.pager{display:flex;gap:1rem;justify-content:center;align-items:center;margin-top:1.5rem}
+/* Goals: golden road */
+#goals .road{--d:90px;inset:25% 0 -10%;background:#80551f99;clip-path:polygon(48% 0,52% 0,85% 100%,15% 100%)}
+.stars{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;margin-top:2.5rem}
+.stars button,.steps button{font:600 .95rem "DM Sans",sans-serif;cursor:pointer;min-height:44px;padding:.5rem 1.1rem;background:var(--night);color:var(--gold);border:2px solid var(--gold);border-radius:50% 12% 45% 15%/30% 50% 20% 50%}
+.stars button:hover,.stars [aria-pressed=true]{box-shadow:0 0 24px 6px #fff3a8;background:var(--blue)}
+.note{text-align:center;margin-top:1rem;font-weight:600}
+/* Journey: village road */
+#journey{background:linear-gradient(#0b1734,#234f85);color:var(--cream);padding-bottom:12rem}
+#journey .village{--d:30px;inset:auto 0 0;height:150px;background:#0a1226;clip-path:polygon(0 60%,8% 30%,16% 60%,24% 60%,24% 40%,31% 15%,38% 40%,38% 65%,47% 65%,50% 0,53% 65%,66% 45%,74% 20%,82% 45%,82% 60%,92% 35%,100% 60%,100% 100%,0 100%)}
+#journey .lamp2{bottom:30px;width:12px;height:18px;background:var(--gold);box-shadow:0 0 18px 5px #f4c95d99;opacity:calc(var(--p,0)*2 - .4)}
+.timeline li{transition:scale .4s,filter .4s}.timeline li:not(.now){filter:brightness(.65);scale:.97}
+/* Projects and gallery: museum wall */
+#projects{background:radial-gradient(ellipse 60% 70% at var(--sx,25%) 0,#f4c95d40,transparent 70%),#0d1a38;transition:--sx 1s}
+#works{perspective:1200px;gap:3.5rem;padding:1rem}
+#works .work{border:16px ridge var(--sun);box-shadow:0 30px 45px #000a,inset 0 0 0 4px #5a3a12}
+#works .work:hover,#works .work:focus-visible{box-shadow:0 30px 45px #000a,0 0 40px #f4c95daa}
+#gallery{background:radial-gradient(circle at 50% 0,#f4c95d33,transparent 55%),#14264a;color:var(--cream);animation:none}
+#gallery article{border:12px ridge var(--sun);box-shadow:0 22px 35px #0009;transition:translate .3s,filter .3s}
+#gallery article:hover{translate:0 -8px;filter:brightness(1.08)}
+#modal img,#modal .art{width:100%}
+/* Contact: sunflower sunset */
+#contact{background:linear-gradient(#234f85,#e5a72d 55%,#75601f);color:var(--night);padding-bottom:13rem}
+#contact h2{color:var(--cream)}
+#contact .flower{--d:25px;bottom:-30px;width:clamp(80px,13vw,170px);aspect-ratio:1;background:url(../assets/images/sunflower.svg) center/contain no-repeat;transform-origin:50% 100%;animation:breeze 5s ease-in-out infinite alternate}
+@keyframes breeze{from{rotate:-7deg}to{rotate:7deg}}
+/* Navbar */
+.nav #links a{border:0;padding:.3rem 0;background:linear-gradient(100deg,var(--gold),var(--sun)) left bottom/0 4px no-repeat;transition:background-size .35s}
+.nav #links a:hover,.nav #links a.active{background-size:100% 4px}
+@media(max-width:900px){
+ .nav #links.open{background:repeating-linear-gradient(#f5e8cb 0 43px,#b99b6a 44px);color:var(--night);animation:flip .5s}
+ .nav #links.open a{color:var(--night);min-height:44px}
+ #about .frame{width:190px;top:3rem}
+}

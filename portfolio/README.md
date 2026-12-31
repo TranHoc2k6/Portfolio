@@ -47,3 +47,9 @@ project filter, tilt and modal, form validation, CV download, back to top, sunfl
 |17|Organization|Separate css, js, assets, docs|
 |18|Personalization|**Not met until you replace the placeholders**|
 |19|Creativity|Painted intro, palette, museum gallery|
+
+## Living museum layer
+`css/museum.css` and `js/museum.js`: rooms, scroll camera, transitions, diary, goal stars, journey stops. Set `CONTACT_EMAIL` in `js/museum.js`.
+
+## Falling art
+`js/falling.js`: edit `CONFIG` at the top (count, speed, wind, rotation, opacity, glow, radius, mobile count).
