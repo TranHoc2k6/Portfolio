@@ -15,13 +15,6 @@ function setMenu(open) {
 }
 menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
 $("#links").addEventListener("click", () => setMenu(false));
-function setTheme(light) {
-  document.documentElement.classList.toggle("light", light);
-  $("#theme").setAttribute("aria-pressed", light);
-  store.set("theme", light ? "light" : "dark");
-}
-setTheme(store.get("theme") === "light");
-$("#theme").addEventListener("click", () => setTheme(!document.documentElement.classList.contains("light")));
 
 /* Reveal on scroll and active link */
 const revealer = new IntersectionObserver((entries) => {

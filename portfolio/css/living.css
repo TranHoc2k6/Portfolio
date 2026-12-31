@@ -1,0 +1,21 @@
+.hero .portrait.living,.hero .portrait.living:hover{border:0;padding:0;background:none;box-shadow:none;filter:none;rotate:0deg;translate:none;transform:none;clip-path:none;animation:none;perspective:900px;overflow:visible}
+.frame-btn{display:block;width:100%;padding:8px;border:12px ridge #d9a333;border-radius:4px 14px 6px 12px;background:var(--cream);cursor:pointer;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s,scale .5s;animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 5px;rotate:1 1 0 1.5deg;box-shadow:14px 24px 26px #0007,0 0 30px #f4c95d44}50%{translate:0 -7px;rotate:1 -1 0 2deg;box-shadow:18px 38px 40px #0005,0 0 46px #f4c95d77}}
+.frame-btn:hover,.frame-btn:focus-visible{filter:brightness(1.04);border-color:#f4c95d}
+.frame-btn:focus-visible{outline:2px solid #ffe9a0;outline-offset:6px}
+.inner{position:relative;display:block;aspect-ratio:300/380;overflow:hidden}
+.inner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hint{position:absolute;left:0;right:0;bottom:0;padding:.45rem;font:600 .62rem "DM Sans",sans-serif;letter-spacing:.14em;color:#ffe9a0;background:#101b35b0;opacity:0;transition:opacity .4s}
+.frame-btn:hover .hint,.frame-btn:focus-visible .hint{opacity:1}
+.motes{position:absolute;inset:-24px;pointer-events:none}
+.motes i{position:absolute;width:5px;height:5px;border-radius:60% 40%;background:#ffe08a;box-shadow:0 0 8px #f4c95d;animation:mote 6s ease-in-out infinite}
+@keyframes mote{0%,100%{opacity:.15;translate:0 0}50%{opacity:.9;translate:6px -16px}}
+.motes i:nth-child(1){left:2%;top:18%}.motes i:nth-child(2){left:96%;top:9%;animation-delay:-1s}.motes i:nth-child(3){left:0;top:70%;animation-delay:-2s}.motes i:nth-child(4){left:99%;top:52%;animation-delay:-3s}
+.motes i:nth-child(5){left:30%;top:0;animation-delay:-4s}.motes i:nth-child(6){left:72%;top:98%;animation-delay:-5s}.motes i:nth-child(7){left:16%;top:96%;animation-delay:-2.5s}.motes i:nth-child(8){left:97%;top:83%;animation-delay:-4.5s}
+.living.burst .frame-btn{scale:1.05}
+.living::after{content:"";position:absolute;inset:-20%;pointer-events:none;border-radius:50%;opacity:0;background:repeating-conic-gradient(#ffe08acc 0 4deg,transparent 7deg 23deg);mask:radial-gradient(transparent 35%,#000 50%,transparent 70%)}
+.living.burst::after{animation:burst .7s ease-out}
+@keyframes burst{from{opacity:1;scale:.6;rotate:0deg}to{opacity:0;scale:1.5;rotate:14deg}}
+@media(max-width:1100px){.motes i:nth-child(n+5){display:none}}
+@media(prefers-reduced-motion:reduce){.frame-btn,.motes i,.living::after{animation:none!important;transform:none}}

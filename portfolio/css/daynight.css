@@ -1,0 +1,32 @@
+:root{--day:0;--pct:calc(var(--day)*100%);--bg:color-mix(in srgb,#f8edca var(--pct),#101b35)}
+:root.light{--bg:color-mix(in srgb,#f8edca var(--pct),#101b35);--text:#172a4d}
+/* sunset glow that only exists while the world is turning */
+body::before{content:"";position:fixed;inset:0;z-index:14;pointer-events:none;opacity:calc(var(--day)*(1 - var(--day))*1.6);background:radial-gradient(ellipse at 80% 15%,#ffb23f99,#b5502c55 45%,#35245a33)}
+:root .hero::after{background:linear-gradient(90deg,color-mix(in srgb,#1d4b60ee var(--pct),#101b35e0),color-mix(in srgb,#1d4b60aa var(--pct),#101b3590) 40%,transparent 68%),linear-gradient(transparent 80%,var(--bg))}
+:root .nav,:root .nav.solid{background:color-mix(in srgb,#fbf0cff0 var(--pct),#081330d9);color:var(--text)}
+:root.light .nav .brand,:root.light .nav #links a{color:#172a4d}
+:root.light .nav #links a.active,:root.light .nav #links a:hover{color:#7a4a0a}
+:root main section:not(.hero),:root footer{color:var(--text);animation:none}
+:root #about{background:linear-gradient(color-mix(in srgb,#b9dbe6 var(--pct),#172a4d) 72%,color-mix(in srgb,#b98a4e var(--pct),#3d2818) 72%)}
+:root #about .split{color:#172a4d}
+:root #goals{background:linear-gradient(color-mix(in srgb,#bfe0ee var(--pct),#0b1734),color-mix(in srgb,#f4c95d var(--pct),#2b3157))}
+:root #skills{background:radial-gradient(circle at 80% 0,color-mix(in srgb,#ffe58a var(--pct),#2b4f8f),transparent 55%),var(--bg)}
+:root #journey{background:linear-gradient(color-mix(in srgb,#a9d4e8 var(--pct),#0b1734),color-mix(in srgb,#e9d58a var(--pct),#234f85))}
+:root #projects{background:radial-gradient(ellipse 60% 70% at var(--sx,25%) 0,#f4c95d55,transparent 70%),color-mix(in srgb,#dfe9d6 var(--pct),#0d1a38)}
+:root #gallery{background:radial-gradient(circle at 50% 0,#f4c95d55,transparent 55%),color-mix(in srgb,#f3e2b0 var(--pct),#14264a)}
+:root #contact{background:linear-gradient(color-mix(in srgb,#9fd0e8 var(--pct),#0b1734),color-mix(in srgb,#f6cf63 var(--pct),#6b3d52) 55%,color-mix(in srgb,#a89332 var(--pct),#2c2a18))}
+:root #contact h2{color:var(--text)}
+:root .nav~main .canvas:not(.split),:root dialog{background:color-mix(in srgb,#fff6dc var(--pct),#172a4d);color:var(--text)}
+:root:not(.light) .canvas:not(.split),:root:not(.light) dialog{box-shadow:0 0 22px #f4c95d44;border-color:var(--sun)}
+:root:not(.light) .canvas dt{color:var(--gold)}
+:root:not(.light) #status.error{color:#ffb4a8}:root:not(.light) #status.ok{color:#d4eca8}
+.scene{background:linear-gradient(115deg,transparent 20%,#fff1a855 35%,transparent 50%);background-blend-mode:screen;opacity:1}
+:root:not(.light) .scene{background:radial-gradient(circle at 12% 18%,#fff3a8 0 2px,#f4c95d44 3px,transparent 16px),radial-gradient(circle at 78% 9%,#fff3a8 0 2px,#f4c95d44 3px,transparent 20px),radial-gradient(circle at 91% 62%,#fff3a8 0 1px,transparent 10px)}
+main,footer,.nav,.canvas,dialog{transition:color .4s}
+#theme{display:grid;place-items:center;width:44px;height:44px;border:2px solid var(--sun);border-radius:50%;box-shadow:0 0 12px color-mix(in srgb,#f4c95d var(--pct),#4f8fe0)}
+#theme:hover{box-shadow:0 0 22px 4px #f4c95daa}
+#theme svg{rotate:calc(var(--day)*360deg);fill:#f4c95d;stroke:#e5a72d;stroke-width:2;stroke-linecap:round}
+#theme .sun{opacity:var(--day)}#theme .moon{opacity:calc(1 - var(--day))}
+.twinkle{animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.25}}
+:root main section:not(.hero) h2{color:var(--text)}

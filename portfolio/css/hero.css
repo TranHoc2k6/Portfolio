@@ -17,7 +17,7 @@ body::after { opacity: .16; mix-blend-mode: overlay; background: url("data:image
   .hero::after { background: linear-gradient(#101b3566, #101b35e6 45%, var(--night)); }
   .portrait { width: 190px; }
 }
-.hero::after { background: linear-gradient(90deg, #101b35c0, #101b3566 40%, transparent 62%), linear-gradient(transparent 85%, var(--night)); }
+.hero::after { background: linear-gradient(90deg, #101b35b3, #101b354d 40%, transparent 62%), linear-gradient(transparent 85%, var(--night)); }
 .hero .btn { text-shadow: none; }
 .portrait { width: min(60%, 220px); align-self: end; margin-bottom: 4rem; }
 @media (max-width: 900px) {

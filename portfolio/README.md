@@ -10,7 +10,7 @@ The Starry Gate intro (`js/gate.js`, `js/quiz.js`, `css/gate.css`, GSAP in `js/g
 - `css/style.css`: design, animations, responsive rules
 - `js/projects.js`: project data
 - `js/main.js`: interactions
-- `css/hero.css`, `js/hero.js`: living painting and intro (WebGL)
+- `css/hero.css`, `js/hero.js`: swirling Hero background (WebGL)
 - `js/painting.js`: the painting as a data URI
 - Artwork: Vincent van Gogh, The Starry Night (1889), public domain
 - `assets/images/`, `docs/cv.pdf`: portrait and CV (both placeholders)
@@ -53,3 +53,9 @@ project filter, tilt and modal, form validation, CV download, back to top, sunfl
 
 ## Falling art
 `js/falling.js`: edit `CONFIG` at the top (count, speed, wind, rotation, opacity, glow, radius, mobile count).
+
+## Starry Night mode
+`js/daynight.js` and `css/daynight.css`; the painting grade is in the shader in `js/hero.js`. Saved in localStorage key `theme`.
+
+## Living portrait
+`css/living.css`, `js/living.js`, portrait renderer in `js/hero.js`. To show your own photo, change the `img` src and remove `data-live="painting"`.

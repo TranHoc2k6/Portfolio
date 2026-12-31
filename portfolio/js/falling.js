@@ -131,6 +131,7 @@
     ctx.clearRect(0, 0, w, h);
     if (pull) paintStroke();
 
+    const day = window.sky ? window.sky.day : 0;
     items.forEach((p, i) => {
       const dx = p.x - mouse.x, dy = p.y - mouse.y, dist = Math.hypot(dx, dy);
       if (dist < CONFIG.interactionRadius && dist > 1) {
@@ -157,7 +158,10 @@
       if (p.x < -60) p.x = w + 50;
       if (p.x > w + 60) p.x = -50;
 
-      const twinkle = p.type === "star" ? 0.55 + 0.45 * Math.sin(time * 1.4 + p.phase) : 1;
+      // by day stars are quiet gold dust; by night petals thin out
+      let twinkle = 1;
+      if (p.type === "star") twinkle = day * 0.45 + (1 - day) * (0.55 + 0.45 * Math.sin(time * 1.4 + p.phase));
+      if (p.type === "petal" && i % 3 === 0) twinkle = 0.15 + 0.85 * day;
       ctx.save();
       ctx.globalAlpha = CONFIG.opacity * twinkle * (0.45 + p.z * 0.55);
       ctx.translate(p.x, p.y);
